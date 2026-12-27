@@ -1,0 +1,39 @@
+name: Deploy sand2power
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: sand2power-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Check website
+        run: test -s index.html
+
+      - uses: aws-actions/configure-aws-credentials@v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::835930218100:role/GitHubSand2PowerDeploy
+          aws-region: eu-north-1
+
+      - name: Upload website
+        run: |
+          aws s3 sync . s3://sand2power/ --no-follow-symlinks --no-progress \
+            --exclude "*" \
+            --include "*.html" --include "*.css" --include "*.js" --include "*.mjs" \
+            --include "*.png" --include "*.jpg" --include "*.jpeg" --include "*.webp" \
+            --include "*.avif" --include "*.svg" --include "*.gif" --include "*.ico" \
+            --include "*.woff" --include "*.woff2" --include "*.ttf" --include "*.otf" \
+            --include "*.webmanifest" --include "robots.txt" --include "sitemap*.xml" \
+            --exclude ".*" --exclude "*/.*" --exclude "node_modules/*" --exclude "*/node_modules/*"
