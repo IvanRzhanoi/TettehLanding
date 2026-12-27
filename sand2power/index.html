@@ -151,10 +151,10 @@ details[open] summary{color:#805b16}
 @media(prefers-reduced-motion:reduce){.art:after{animation:none;opacity:.28}}
 .art video{object-fit:contain;width:100%;height:100%;display:block}
 .art.still:after{animation-play-state:paused}
-#motion{font-size:13px;color:var(--paper);padding:7px 4px;line-height:1.2}
-#motion:hover{color:var(--gold)}
+
+
 .base{padding-top:10px;bottom:15px}
-@media(max-width:700px){.base small{font-size:9px;letter-spacing:.04em}.base b{margin:0 3px}#motion{font-size:12px}.base{gap:4px}}
+@media(max-width:700px){.base small{font-size:9px;letter-spacing:.04em}.base b{margin:0 3px}.base{gap:4px}}
 
 .addition{border-top:1px solid var(--rule);padding-top:40px;margin-top:64px;align-items:start}
 .addition h3{margin:12px 0 18px;max-width:23ch}
@@ -289,9 +289,9 @@ header .brand img{width:clamp(186px,57vw,325px)}
 .hero .base{grid-row:5;position:static;border-color:#fff3;margin-top:27px;padding-top:16px}
 .hero .base small{font-size:11px}
 .hero .base b{color:#d7b56e}
-.hero #motion,.hero .scrollCue{position:absolute;top:calc(var(--front) - 70px);left:0;display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;background:#151919;color:white;font-size:0}
-.hero #motion:before{content:'';width:5px;height:14px;border:solid currentColor;border-width:0 2px}
-.hero #motion[aria-label^="Play"]:before{height:0;width:0;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:white;margin-left:3px}
+.hero .scrollCue{position:absolute;top:calc(var(--front) - 70px);left:0;display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%;background:#151919;color:white;font-size:0}
+
+
 .hero .scrollCue{left:auto;right:0;font-size:25px;background:#151919;color:white;border:1px solid #ffffff44}
 #introMobile{scroll-margin-top:65px}
 @media(prefers-reduced-motion:reduce){#menu:before,#menu:after{transition:none}}
@@ -310,7 +310,7 @@ header .brand img{width:clamp(186px,57vw,325px)}
 <h1>Heat stored.<br><em>Possibilities unlocked.</em></h1>
 <p id="introMobile">We’re testing how sand can store energy as heat for later use, and when it makes sense to turn that heat back into electricity.</p>
 <div class="actions"><a class="btn" href="#technology">Explore the technology <span>↓</span></a><a class="line" href="#pilot">Help shape a pilot ↗</a></div>
-<a class="scrollCue" href="#introMobile" aria-label="Read about SAND2POWER">↓</a><div class="base row"><small>TRL 4 <b>→</b> TRL 5 &nbsp; / &nbsp; Validation pathway</small><button id="motion">Ⅱ Pause motion</button></div>
+<a class="scrollCue" href="#introMobile" aria-label="Read about SAND2POWER">↓</a><div class="base row"><small>TRL 4 <b>→</b> TRL 5 &nbsp; / &nbsp; Validation pathway</small></div>
 </div></div>
 <section id="technology" class="light"><div class="wrap grid">
 <div><div class="tag">01 / Technology</div><h2>One heat store.<br><em>Two ways to use it.</em></h2>
@@ -466,37 +466,24 @@ stages.forEach((stage,i)=>stage.addEventListener('toggle',()=>{
  if(stage.open)document.querySelector('.rail').style.setProperty('--step',(i+1)*25+'%');
 }));
 const film=document.querySelector('.art video');
-const toggle=byId('motion');
+
 const mobileHero=matchMedia('(max-width: 700px)');
 mobileHero.addEventListener('change',()=>menu(false));
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let enabled=!reduced.matches, inView=false;
-function label(){
- toggle.setAttribute('aria-label',film.paused?'Play sand animation':'Pause sand animation');toggle.textContent=film.paused?'▶  Play motion':'Ⅱ  Pause motion';
-}
-function sync(){
- if(enabled && inView && !document.hidden){
-   film.play().catch(label);
- }else film.pause();
- label();
-}
 film.muted=true;
-film.addEventListener('play',label);
-film.addEventListener('pause',label);
-toggle.onclick=()=>{enabled=film.paused;sync()};
-reduced.addEventListener('change',()=>{enabled=!reduced.matches;sync()});
-document.addEventListener('visibilitychange',sync);
-function checkView(){
- const box=film.parentElement.parentElement.getBoundingClientRect();
- const visible=box.bottom>0 && box.top<innerHeight;
- if(inView!==visible){inView=visible;sync()}
+function syncFilm(){
+ const box=film.getBoundingClientRect();
+ const active=!document.hidden && !reduced.matches && box.bottom>0 && box.top<innerHeight;
+ film.autoplay=active;
+ if(!active) film.pause();
+ else if(film.paused) film.play().catch(()=>{});
 }
-window.addEventListener('scroll',checkView,{passive:true});
-window.addEventListener('resize',checkView);
-window.addEventListener('pageshow',checkView);
-checkView();
-label();
+new IntersectionObserver(syncFilm).observe(film);
+reduced.addEventListener('change',syncFilm);
+document.addEventListener('visibilitychange',syncFilm);
+window.addEventListener('pageshow',syncFilm);
+syncFilm();
 
 const enquiry=byId('enquiry'),send=byId('submitEnquiry'),statusLine=byId('status'),draft=byId('draft'),copyDraft=byId('copyDraft');
 const delivery=enquiry.dataset.endpoint;
