@@ -37,3 +37,9 @@ jobs:
             --include "*.woff" --include "*.woff2" --include "*.ttf" --include "*.otf" \
             --include "*.webmanifest" --include "robots.txt" --include "sitemap*.xml" \
             --exclude ".*" --exclude "*/.*" --exclude "node_modules/*" --exclude "*/node_modules/*"
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E2VWYX45VGB0FE \
+            --paths "/*"
