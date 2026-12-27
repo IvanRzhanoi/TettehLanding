@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAND2POWER | Sand-based thermal energy storage</title>
+<meta name="description" content="Explore how SAND2POWER is investigating sand-based thermal storage for industrial heat and power recovery at Aalto University in Finland.">
+<style>
+@font-face{font-family:Archivo;src:url(../_astro/archivo-latin-wght-normal.E0tuGl4L.woff2);font-display:swap}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#111412;color:#faf7ed;font:17px/1.5 Archivo,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(88%,1440px);margin:auto}
+header{position:sticky;top:0;background:#111412fa;z-index:2;border-bottom:1px solid #ffffff24}
+nav,footer,.logo,.actions{display:flex;align-items:center;justify-content:space-between;gap:24px}
+nav,footer{min-height:78px}
+.logo{gap:10px;font-weight:750;letter-spacing:-.04em;font-size:21px;margin-right:auto}
+.logo svg{width:32px}
+nav a,footer a{font-size:15px}
+nav a:hover,footer a:hover,.text:hover{color:#ffac59}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 78% 55%,#48291a,transparent 46%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.intro{padding:clamp(80px,9vw,155px) 0}
+small,.tag{font:12px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:.1em}
+.tag{display:flex;align-items:center;gap:12px}
+.tag:before{content:'';height:8px;width:8px;background:#ffa454;border-radius:50%}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:500;line-height:1;letter-spacing:-.055em}
+h1{font-size:clamp(66px,7vw,118px);margin:32px 0}
+em{font-style:normal;color:#ffad62}
+p{max-width:49ch;color:#c6c8c0}
+.intro p{font-size:clamp(17px,1.4vw,22px);max-width:min(43%,45ch)}
+.actions{justify-content:flex-start;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:30px;background:#ffad62;color:#171914;border-radius:50px;padding:15px 23px;font-weight:600}
+.btn:hover{background:#ffcb98}
+.text{border-bottom:1px solid;padding:6px 0}
+section{padding:clamp(65px,8vw,130px) 0}
+.light{background:#f4f1e9;color:#171914}
+.light p{color:#50544c}
+h2{font-size:clamp(42px,5vw,82px);margin:20px 0 42px}
+h3{font-size:clamp(27px,2.4vw,40px);margin:22px 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+figure{margin:0;background:#e8e4da;padding:6%;border-radius:8px}
+figure svg{width:100%;display:block}
+figcaption{text-align:center;font:13px monospace}
+details{border-top:1px solid #85877c;padding:22px 0}
+summary{cursor:pointer;list-style:none;font-size:clamp(23px,2.2vw,38px);letter-spacing:-.04em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';float:right}
+details[open] summary:after{content:'−'}
+details p{margin:14px 0}
+details small{margin-right:20px}
+.flow{opacity:.13}
+[data-step="0"] .input,[data-step="1"] .core,[data-step="2"] .output{opacity:1}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:54px}
+article{border-top:1px solid #ffffff47;padding:26px 0}
+article small{color:#ffad62}
+footer{border-top:1px solid #ffffff47}
+@media(max-width:800px){
+nav,footer{min-height:65px;gap:12px}.logo{font-size:17px;gap:6px}.logo svg{width:24px}
+nav a:nth-child(2){display:none}
+.intro{padding:60px 0 65vw}.intro p{max-width:100%}
+canvas{height:72vw;top:auto}
+h1{font-size:10.3vw;margin:22px 0}
+.grid,.cards{grid-template-columns:1fr;gap:24px}
+.actions{font-size:15px;gap:18px;margin-top:24px}
+.btn{padding:13px 17px;gap:12px}
+small,.tag{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="Main">
+<a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#ffad62" d="M0 5h32L21 14H11zM0 27l11-10h10l11 10z"/></svg>SAND2POWER</a>
+<a href="#technology">Technology</a><a href="#pilots">Pilot partners ↘</a>
+</nav></header>
+<main>
+<div class="hero">
+<canvas aria-hidden="true"></canvas>
+<div class="wrap intro">
+<div class="tag">Aalto University · Finland</div>
+<h1>Heat stored.<br>Possibilities<br><em>unlocked.</em></h1>
+<p>SAND2POWER is exploring how sand can store energy as heat and deliver it when industry needs it.</p>
+<div class="actions"><a class="btn" href="#technology">How it works <span>↓</span></a><a class="text" href="#pilots">Explore a pilot</a></div>
+</div></div>
+<section class="light" id="technology">
+<div class="wrap">
+<div class="tag">Thermal energy storage</div>
+<h2>From electricity to heat<br>and back to work.</h2>
+<div class="grid">
+<figure data-step="0">
+<svg viewBox="0 0 420 300" role="img" aria-label="Concept diagram showing energy entering an insulated sand store and leaving as useful heat.">
+<defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffbf64"/><stop offset="1" stop-color="#ed6326"/></linearGradient></defs>
+<g stroke="#252820" fill="none" stroke-width="2">
+<path fill="#f4f1e9" d="M110 65a100 34 0 0 1 200 0v165a100 34 0 0 1-200 0Z"/>
+<path fill="url(#sand)" d="M126 94a84 28 0 0 0 168 0v130a84 28 0 0 1-168 0Z"/>
+<ellipse cx="210" cy="65" rx="100" ry="34"/>
+<ellipse cx="210" cy="65" rx="82" ry="23" fill="#ffb859"/>
+<path class="flow core" stroke="#fff4cc" stroke-width="5" d="M142 129q68 44 136 0m-136 32q68 44 136 0m-136 32q68 44 136 0"/>
+<g stroke-width="5" stroke="#c34a18">
+<path class="flow input" d="M10 150h82m-17-17 17 17-17 17"/>
+<path class="flow output" d="M328 150h82m-17-17 17 17-17 17"/>
+</g></g></svg>
+<figcaption>01 / Electrical input</figcaption></figure>
+<div id="cycle">
+<details name="stage" open><summary><small>01</small>Charge</summary><p>Electricity heats the sand. Charging can be timed for periods when renewable power is plentiful or electricity prices are low.</p></details>
+<details name="stage"><summary><small>02</small>Store</summary><p>The hot sand holds thermal energy inside an insulated vessel. How much heat remains available depends on temperature, insulation and storage time.</p></details>
+<details name="stage"><summary><small>03</small>Recover</summary><p>Stored heat can supply a process when demand rises. The project is also investigating when converting some of that heat back into electricity makes sense.</p></details>
+</div></div></div></section>
+<section id="pilots" class="wrap">
+<div class="tag">Research to Business · Aalto University</div>
+<h2>Where could stored heat<br>fit your operations?</h2>
+<p>We’re looking for pilot partners to test the concept against real operating conditions. A first discussion starts with your site’s heat demand and electricity use.</p>
+<div class="cards">
+<article><small>01 / Manufacturing</small><h3>Process heat</h3><p>Which drying or heating steps need a steady temperature, and when do they run?</p></article>
+<article><small>02 / Utilities</small><h3>District heating</h3><p>How often does peak demand call for additional heat, and at what supply temperature?</p></article>
+<article><small>03 / Energy systems</small><h3>Power recovery</h3><p>When would electricity be more valuable than direct heat, after accounting for conversion losses?</p></article>
+</div></section></main>
+<footer class="wrap"><strong>SAND2POWER</strong><a href="#top">Back to top ↑</a></footer>
+<script>
+const figure = document.querySelector('figure');
+const steps = document.querySelectorAll('details');
+steps.forEach((step,i) => step.addEventListener('toggle', () => {
+  if (!step.open) {
+    if (![...steps].some(s => s.open)) {
+      figure.dataset.step = '';
+      figure.querySelector('figcaption').textContent = 'Thermal storage concept';
+    }
+    return;
+  }
+  steps.forEach(s => { if (s !== step) s.open = false; });
+  figure.dataset.step = i;
+  figure.querySelector('figcaption').textContent =
+    ['01 / Electrical input','02 / Heat held in sand','03 / Energy recovery'][i];
+}));
+
+// Draw a granular landscape in perspective, with a bright thermal band.
+const canvas = document.querySelector('canvas');
+const ctx = canvas.getContext('2d');
+function landscape() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const scale = Math.min(2,window.devicePixelRatio || 1);
+  canvas.width = w*scale;
+  canvas.height = h*scale;
+  ctx.scale(scale,scale);
+  const mobile = window.innerWidth <= 800;
+  const left = mobile ? -0.16 : 0.39;
+  const span = mobile ? 1.32 : 0.68;
+  let seed = 375;
+  const rand = () => (seed = seed*16807 % 2147483647)/2147483647;
+  for(let row=0; row<220; row++) {
+    const z=row/220;
+    const glow=Math.exp(-Math.pow((z-.47)*12,2));
+    ctx.fillStyle = 'rgb(255,'+Math.round(135+90*glow)+','+Math.round(65+100*glow)+')';
+    for(let j=0; j<480; j++) {
+      const x=(j+rand())/480;
+      const ridge=.38*Math.exp(-Math.pow((x-.61+.17*Math.sin(z*6))*3.8,2));
+      const y=.53+.61*z-ridge+.07*Math.sin(10*x+7*z)+.045*Math.cos(5*x-13*z);
+      const size=(.32+rand()*1.38+glow*.55)*Math.min(1.5,w/800+.44);
+      ctx.globalAlpha=Math.min(1,x*6)*(0.15+rand()*.63+glow*.21)*Math.min(1,(1-z)*4);
+      ctx.fillRect((left+span*x)*w,(y+(rand()-.5)*(.012+.07*(1-z)**8))*h,size,size);
+    }
+  }
+}
+if(ctx) new ResizeObserver(landscape).observe(canvas);
+</script>
+</body>
+</html>
